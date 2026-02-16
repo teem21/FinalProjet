@@ -1,0 +1,265 @@
+---
+import Overview from "./Overview.astro";
+import AutonomySlider from "./AutonomySlider.astro";
+---
+
+<div id="info-tabs-container" class="mb-24">
+  <!-- Tab Buttons -->
+  <div
+    class="flex gap-8 border-b border-neutral-200 mb-8 overflow-x-auto no-scrollbar"
+  >
+    <button
+      data-tab="overview"
+      class="tab-btn text-xs font-semibold uppercase tracking-wider pb-4 transition-colors border-b-2 border-brand-400 text-neutral-900"
+    >
+      Overview
+    </button>
+    <button
+      data-tab="specifications"
+      class="tab-btn text-xs font-semibold uppercase tracking-wider pb-4 transition-colors border-b-2 border-transparent text-neutral-400 hover:text-neutral-900"
+    >
+      Specifications
+    </button>
+    <button
+      data-tab="fieldofuse"
+      class="tab-btn text-xs font-semibold uppercase tracking-wider pb-4 transition-colors border-b-2 border-transparent text-neutral-400 hover:text-neutral-900"
+    >
+      Field of Use
+    </button>
+    <button
+      data-tab="download"
+      class="tab-btn text-xs font-semibold uppercase tracking-wider pb-4 transition-colors border-b-2 border-transparent text-neutral-400 hover:text-neutral-900"
+    >
+      Download
+    </button>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="relative min-h-[400px]">
+    <!-- Overview Tab -->
+    <div id="tab-overview" class="tab-content transition-opacity duration-300">
+      <Overview />
+      <div class="mt-24">
+        <AutonomySlider />
+      </div>
+    </div>
+
+    <!-- Specifications Tab -->
+    <div
+      id="tab-specifications"
+      class="tab-content hidden opacity-0 transition-opacity duration-300"
+    >
+      <div class="bg-brand-400 rounded-2xl overflow-hidden shadow-sm">
+        <div
+          class="grid grid-cols-12 border-b border-white/10 text-xs font-semibold tracking-wider uppercase text-neutral-400 py-6 px-8"
+        >
+          <div class="col-span-6">Specification</div>
+          <div class="col-span-6 text-brand-200">Model</div>
+        </div>
+
+        {
+          [
+            ["Max Operational Range", "2,500 km"],
+            ["Cruising Speed", "220 km/h"],
+            ["Guidance System", "Anti-Jam GNSS + INS"],
+            ["Warhead Weight", "50 kg (Enhanced)"],
+            ["Launch Platform", "Multi-Platform (Sea/Land)"],
+          ].map(([spec, value]) => (
+            <div class="grid grid-cols-12 border-b border-white/5 py-6 px-8 text-neutral-300 text-sm hover:bg-white/5 transition-colors">
+              <div class="col-span-6 font-medium text-white">{spec}</div>
+              <div class="col-span-6 font-medium text-white">{value}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Field of Use Tab -->
+    <div
+      id="tab-fieldofuse"
+      class="tab-content hidden opacity-0 transition-opacity duration-300"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div
+          class="bg-white border border-neutral-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div
+            class="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center text-brand-400 mb-4"
+          >
+            <iconify-icon icon="solar:camera-linear" class="text-xl" />
+          </div>
+          <h4 class="text-lg font-medium text-neutral-900 mb-2">
+            ISR with infrared camera
+          </h4>
+          <p class="text-sm text-neutral-500 leading-relaxed">
+            Able to fly silently, detect enemy with Laser and infrared camera.
+            Send the coordinates of the target to user.
+          </p>
+        </div>
+        <div
+          class="bg-white border border-neutral-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div
+            class="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center text-brand-400 mb-4"
+          >
+            <iconify-icon icon="solar:eye-linear" class="text-xl" />
+          </div>
+          <h4 class="text-lg font-medium text-neutral-900 mb-2">
+            Patrolling missions
+          </h4>
+          <p class="text-sm text-neutral-500 leading-relaxed">
+            Able to provide security for the special objects needed and Deliver
+            real time data.
+          </p>
+        </div>
+        <div
+          class="bg-white border border-neutral-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div
+            class="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center text-brand-400 mb-4"
+          >
+            <iconify-icon icon="solar:shield-warning-linear" class="text-xl" />
+          </div>
+          <h4 class="text-lg font-medium text-neutral-900 mb-2">
+            Public safety
+          </h4>
+          <p class="text-sm text-neutral-500 leading-relaxed">
+            Can be equipped with loudspeaker for crowd control and emergency
+            response situations.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="text-2xl font-normal text-center mb-8">
+        Can be equipped with
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          [
+            {
+              icon: "solar:box-minimalistic-linear",
+              label: "Any 300g Payload",
+            },
+            { icon: "solar:microphone-linear", label: "Loudspeaker" },
+            { icon: "solar:battery-charge-linear", label: "Nvidia Module" },
+          ].map((item) => (
+            <div class="bg-neutral-100 rounded-xl p-8 flex flex-col items-center justify-center text-center gap-4 h-40">
+              <iconify-icon
+                icon={item.icon}
+                class="text-3xl text-neutral-400"
+              />
+              <span
+                class="text-[10px] font-bold uppercase tracking-widest text-neutral-900"
+                set:html={item.label.replace(" ", "<br>")}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Download Tab -->
+    <div
+      id="tab-download"
+      class="tab-content hidden opacity-0 transition-opacity duration-300"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div
+          class="lg:col-span-7 relative group cursor-pointer overflow-hidden rounded-2xl shadow-sm"
+        >
+          <img
+            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg"
+            class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"
+          >
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div
+              class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:scale-110 transition-transform"
+            >
+              <iconify-icon
+                icon="solar:play-bold"
+                class="text-2xl text-white ml-1"
+              />
+            </div>
+          </div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <span
+              class="bg-brand-400 text-white text-[10px] font-bold px-2 py-1 rounded mb-2 inline-block"
+              >LIVE TEST</span
+            >
+            <h3 class="text-white text-xl font-medium">
+              Atmospheric Re-entry & Terminal Guidance Test
+            </h3>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 bg-brand-400 rounded-2xl p-10 flex flex-col justify-center relative overflow-hidden shadow-sm"
+        >
+          <div class="relative z-10">
+            <div
+              class="w-10 h-10 rounded-full bg-brand-400/20 flex items-center justify-center mb-6 text-brand-200"
+            >
+              <iconify-icon icon="solar:file-text-linear" class="text-xl" />
+            </div>
+            <h3 class="text-3xl text-white font-medium mb-3 tracking-tight">
+              Download PDF
+            </h3>
+            <p class="text-neutral-400 text-sm mb-8 leading-relaxed">
+              Presentation with all information and technical specifications
+              about the new EVO Max 4T platform.
+            </p>
+            <button
+              class="bg-brand-400 hover:bg-brand-300 text-white px-8 py-3 rounded-lg font-medium transition-colors inline-flex items-center gap-2"
+            >
+              Download
+            </button>
+          </div>
+          <div
+            class="absolute right-0 bottom-0 w-full h-full opacity-10 pointer-events-none"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop"
+              class="w-full h-full object-cover mix-blend-overlay"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll(".tab-btn");
+  const contents = document.querySelectorAll(".tab-content");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.getAttribute("data-tab");
+
+      // Update buttons
+      buttons.forEach((btn) => {
+        btn.classList.remove("border-brand-400", "text-neutral-900");
+        btn.classList.add("border-transparent", "text-neutral-400");
+      });
+      button.classList.add("border-brand-400", "text-neutral-900");
+      button.classList.remove("border-transparent", "text-neutral-400");
+
+      // Update contents
+      contents.forEach((content) => {
+        content.classList.add("hidden", "opacity-0");
+      });
+
+      const targetContent = document.getElementById(`tab-${target}`);
+      if (targetContent) {
+        targetContent.classList.remove("hidden");
+        setTimeout(() => {
+          targetContent.classList.remove("opacity-0");
+        }, 10);
+      }
+    });
+  });
+</script>
